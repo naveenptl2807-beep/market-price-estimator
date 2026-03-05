@@ -1,0 +1,5 @@
+stock: AAPL
+start_date: 2015-01-01
+model:
+  type: random_forest
+  trees: 100

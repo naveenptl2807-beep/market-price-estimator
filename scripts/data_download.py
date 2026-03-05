@@ -1,16 +1,18 @@
 import yfinance as yf
 import pandas as pd
 
-# Define the stock and date range
-symbol = "AAPL"  # Apple stock
-start_date = "2015-01-01"
-end_date = "2024-12-31"
+ticker = "AAPL"
 
-# Download data
-data = yf.download(symbol, start=start_date, end=end_date)
+df = yf.download(ticker, start="2015-01-01")
 
-# Show sample data
-print(data.head())
+# If columns are multi-index (which yfinance often returns)
+if isinstance(df.columns, pd.MultiIndex):
+    df.columns = df.columns.get_level_values(0)
 
-# Save it as CSV
-data.to_csv("data/price_history_AAPL.csv")
+# Reset index so Date becomes a column
+df.reset_index(inplace=True)
+
+# Save clean data
+df.to_csv("data/price_history_AAPL.csv", index=False)
+
+print(df.head())
